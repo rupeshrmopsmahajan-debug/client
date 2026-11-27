@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Frontend Build & Static Outputs
+client/build/
+client/dist/
+client/out/
+client/public/
+
+# Backend Build Outputs (if applicable)
+server/dist/
+server/build/
+
+# Environmental variables and logs
+.env*
+*.log

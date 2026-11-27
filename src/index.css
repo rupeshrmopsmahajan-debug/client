@@ -1,0 +1,206 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --color-plum: #ffabe7;
+  --color-mediumvioletred: #b8509a;
+  --color-deeppink: #e0115f;
+  --color-orchid: #dc5bd7;
+  --color-gainsboro: #e1ddd2;
+  --color-darkslateblue: #685f87;
+  --color-ink: #0c0a14;
+  --color-pure-black: #000000;
+
+  --animate-marquee: marquee 25s linear infinite;
+  --animate-fcc-enter: fcc-enter 0.8s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes fcc-enter {
+    from {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #0c0a14;
+    --surface: #f8f7f4;
+    --primary: #f64a8a;
+    --secondary: #b8509a;
+    --accent: #ffabe7;
+    --muted: #685f87;
+    --border: #e1ddd2;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: #0c0a14;
+    --foreground: #ffffff;
+    --surface: #161324;
+    --primary: #f64a8a;
+    --secondary: #dc5bd7;
+    --accent: #ffabe7;
+    --muted: #a098ba;
+    --border: #2a2440;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    @apply bg-plum/40 text-foreground;
+  }
+}
+
+@layer components {
+  /* Main layout frame */
+  .content-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-14 sm:py-20 lg:py-24;
+  }
+
+  /* Most-used UI elements (Dribbble pill style) */
+  .btn {
+    @apply focus-visible:ring-primary focus-visible:ring-offset-background inline-flex w-fit cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:opacity-90;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white hover:opacity-90;
+  }
+
+  .btn-solid {
+    @apply bg-foreground text-background hover:opacity-85;
+  }
+
+  .btn-outline {
+    @apply border-border text-foreground hover:bg-foreground hover:text-background border bg-transparent;
+  }
+
+  .btn-ghost {
+    @apply text-foreground hover:bg-foreground/10 bg-transparent;
+  }
+
+  .heading-xl {
+    @apply text-3xl leading-tight font-semibold tracking-tight md:text-6xl;
+  }
+
+  .heading-lg {
+    @apply text-2xl leading-tight font-semibold tracking-tight md:text-4xl;
+  }
+
+  .heading-md {
+    @apply text-lg font-semibold;
+  }
+
+  .link {
+    @apply text-muted hover:text-foreground focus-visible:ring-primary rounded-sm text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none;
+  }
+
+  .input {
+    @apply border-border bg-surface text-foreground placeholder:text-muted focus:border-primary focus:ring-primary/20 w-full rounded-full border px-5 py-2.5 text-sm transition-colors focus:ring-2 focus:outline-none;
+  }
+
+  /*header componente css*/
+
+  /* ---------- Mega-menu panel system (shared by every panel) ---------- */
+  .panel-eyebrow {
+    @apply text-muted mb-4 text-xs font-medium tracking-wider uppercase;
+  }
+
+  /* Hoverable row. Always pair with the `group` class in markup */
+  .panel-item {
+    @apply hover:bg-foreground/5 focus-visible:ring-primary -mx-2 flex items-start gap-3 rounded-xl p-2 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none;
+  }
+
+  .panel-title {
+    @apply text-foreground block text-sm leading-tight font-medium transition-transform duration-200 ease-out group-hover:translate-x-0.5;
+  }
+
+  .panel-desc {
+    @apply text-muted group-hover:text-foreground/70 mt-1 block text-xs leading-snug transition-colors duration-200;
+  }
+
+  .panel-icon {
+    @apply bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg transition-transform duration-300 ease-out group-hover:scale-105;
+  }
+
+  /* Bordered card. Pair with `group` */
+  .panel-card {
+    @apply border-border bg-surface focus-visible:ring-primary block overflow-hidden rounded-2xl border transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/10 focus-visible:ring-2 focus-visible:outline-none;
+  }
+
+  .panel-card-title {
+    @apply text-foreground text-base leading-snug font-semibold;
+  }
+
+  .panel-card-desc {
+    @apply text-muted mt-1 text-sm leading-snug;
+  }
+
+  /* "Read more" style call to action. Pair with `group` on the parent */
+  .panel-cta {
+    @apply text-foreground flex w-fit items-center gap-2 text-sm font-medium;
+  }
+
+  .panel-cta-icon {
+    @apply border-border bg-background flex size-5 items-center justify-center rounded-full border transition-transform duration-200 ease-out group-hover:translate-x-1;
+  }
+
+  /* Image card with text on top. Pair with `group` */
+  .panel-media {
+    @apply focus-visible:ring-primary relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-2xl p-5 transition-all duration-300 ease-out focus-visible:ring-2 focus-visible:outline-none;
+  }
+
+  .panel-media-img {
+    @apply absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105;
+  }
+
+  .panel-media-overlay {
+    @apply absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/25 to-transparent;
+  }
+
+  .panel-media-title {
+    @apply text-lg leading-snug font-semibold text-white;
+  }
+}
