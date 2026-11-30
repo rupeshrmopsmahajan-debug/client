@@ -1,16 +1,16 @@
-import { MoveRight } from 'lucide-react';
+import LinkButton from '../../miniComponents/LinkButton';
 
 export const Casestudy5 = ({ featuredCasestudy, casestudies = [] }) => {
   if (!featuredCasestudy) return null;
 
   return (
     <section className="section-padding">
-      <div className="content-container">
-        <div className="border-border bg-surface rounded-card overflow-hidden border">
+      <div className="content-container rounded-card">
+        <div className="overflow-hidden">
           {/* Featured Case Study */}
           <a
             href={featuredCasestudy.link || '#'}
-            className="group hover:bg-primary/3 focus-visible:ring-primary grid gap-8 px-6 transition-colors duration-300 ease-out focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset motion-reduce:transition-none lg:grid-cols-2 lg:gap-12 xl:px-28"
+            className="group focus-visible:ring-primary grid gap-8 transition-colors duration-300 ease-out focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset motion-reduce:transition-none lg:grid-cols-2 lg:gap-12"
           >
             <div className="flex flex-col justify-between gap-8 pt-8 md:pt-14 lg:pb-14">
               {featuredCasestudy.logo && (
@@ -34,22 +34,32 @@ export const Casestudy5 = ({ featuredCasestudy, casestudies = [] }) => {
                     </span>
                   )}
                 </h2>
-                <div className="panel-cta">
+                {/* <div className="panel-cta">
                   <span>Read case study</span>
                   <span className="panel-cta-icon">
                     <MoveRight className="size-3.5" aria-hidden="true" />
                   </span>
-                </div>
+                </div> */}
+
+                <LinkButton
+                  btnText="Read case study"
+                  mobileText="Read case study"
+                  href="#"
+                  textColor="currentColor"
+                  hoverColor="#D74A7E"
+                  compact={false}
+                  disableNavigation
+                />
               </div>
             </div>
 
             <div className="relative isolate pb-8 lg:py-14">
-              <div className="border-border bg-background rounded-card relative isolate h-full border p-1.5 shadow-xs transition-shadow duration-300 ease-out group-hover:shadow-lg group-hover:shadow-black/5 motion-reduce:transition-none">
+              <div className="border-border rounded-card relative isolate h-full border transition-shadow duration-300 ease-out motion-reduce:transition-none">
                 <div className="rounded-item h-full overflow-hidden">
                   <img
                     src={featuredCasestudy.image}
                     alt={featuredCasestudy.title}
-                    className="aspect-14/9 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none"
+                    className="aspect-14/9 h-full w-full object-cover transition-transform duration-700 ease-out motion-reduce:transform-none motion-reduce:transition-none"
                   />
                 </div>
               </div>
@@ -60,7 +70,7 @@ export const Casestudy5 = ({ featuredCasestudy, casestudies = [] }) => {
             <div className="border-border flex border-t">
               <div
                 aria-hidden="true"
-                className="hidden w-28 shrink-0 bg-[radial-gradient(var(--border)_1.25px,transparent_1.25px)] bg-size-[12px_12px] xl:block"
+                className="hidden w-18 shrink-0 bg-[radial-gradient(var(--border)_1.25px,transparent_1.25px)] bg-size-[12px_12px] xl:block"
               />
 
               <div className="divide-border border-border grid flex-1 divide-y lg:grid-cols-2 lg:divide-x lg:divide-y-0 xl:border-x">
@@ -87,12 +97,21 @@ export const Casestudy5 = ({ featuredCasestudy, casestudies = [] }) => {
                           </span>
                         )}
                       </h3>
-                      <div className="panel-cta">
+                      {/* <div className="panel-cta">
                         <span>Read case study</span>
                         <span className="panel-cta-icon">
                           <MoveRight className="size-3.5" aria-hidden="true" />
                         </span>
-                      </div>
+                      </div> */}
+                      <LinkButton
+                  btnText="Read case study"
+                  mobileText="Read case study"
+                  href="#"
+                  textColor="currentColor"
+                  hoverColor="#D74A7E"
+                  compact={false}
+                  disableNavigation
+                />
                     </div>
                   </a>
                 ))}
@@ -100,7 +119,7 @@ export const Casestudy5 = ({ featuredCasestudy, casestudies = [] }) => {
 
               <div
                 aria-hidden="true"
-                className="hidden w-28 shrink-0 bg-[radial-gradient(var(--border)_1.25px,transparent_1.25px)] bg-size-[12px_12px] xl:block"
+                className="hidden w-18 shrink-0 bg-[radial-gradient(var(--border)_1.25px,transparent_1.25px)] bg-size-[12px_12px] xl:block"
               />
             </div>
           )}

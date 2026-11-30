@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import ScrambleText from '../../miniComponents/ScrambleText';
+import LinkButton from '../../miniComponents/LinkButton';
 
 const VIDEO_SRC = '/home/hero.mp4';
 
@@ -99,9 +100,38 @@ function HeroCopy() {
         Streaming, immersive and production tools built for brands that want to be seen.
       </p>
 
-      <a href="#contact" className="btn btn-primary mt-6 md:mt-8 md:px-7">
+      {/* <a href="#contact" className="btn btn-primary mt-6 md:mt-8 md:px-7">
         Start a project
-      </a>
+      </a> */}
+
+      {/* <ArrowFillButton
+        btnText="Start a project"
+        href="#"
+        onClick={(event) => event.preventDefault()}
+        className=""
+        bgColor="#ff5f00"
+        textColor="#ffffff"
+        fillBgColor="#ffffff"
+        fillTextColor="#ff5f00"
+        hoverFillBgColor="#ffffff"
+        hoverFillTextColor="#ff5f00"
+        arrowColor
+        hoverArrowColor
+      /> */}
+
+
+              <LinkButton
+                  btnText="Read case study"
+                  mobileText="Read case study"
+                  href="#"
+                  textColor="currentColor"
+                  hoverColor="#D74A7E"
+                  compact={false}
+                  disableNavigation
+                  className="mt-6 md:mt-8"
+                />
+
+
     </div>
   );
 }

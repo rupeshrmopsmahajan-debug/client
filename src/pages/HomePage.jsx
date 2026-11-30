@@ -13,17 +13,17 @@ import Section10 from '../components/Home/Section10';
 export default function HomePage() {
   return (
     <>
-      {/* <HeroScroll />*/}
-      {/*  <Section2 />*/}
-      {/*  <Section3 /> */}
-      {/* <Section12 /> */}
-      {/* <Section5 /> */}
-      {/* <Section4 /> */}
-      {/* <Section6 /> */}
-      {/* <Section7 /> */}
-      {/* <Section8 /> */}
-      {/* <Section9 /> */}
-      {/* <Section10 /> */}
+      <HeroScroll />
+      <Section6 />
+      <Section2 />
+      <Section5 />
+      <Section3 />
+      <Section10 />
+      <Section4 />
+      <Section12 />
+      <Section7 />
+      <Section8 />
+      <Section9 />
     </>
   );
 }
