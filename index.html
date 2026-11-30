@@ -66,9 +66,15 @@
       document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
     })();
   </script> -->
-  <script>
+<script>
   (function () {
-    const theme = localStorage.getItem('theme') || 'light';
+    let theme = localStorage.getItem('theme');
+
+    if (!theme || theme === 'system') {
+      theme = 'light';
+      localStorage.setItem('theme', 'light');
+    }
+
     const isDark = theme === 'dark';
 
     document.documentElement.classList.toggle('dark', isDark);
