@@ -270,7 +270,7 @@ function MarqueeRow({ items, reverse = false, duration = 40 }) {
 export default function CommunityAndFaqSection({
   testimonials = TESTIMONIALS,
   faqItems = FAQ_ITEMS,
-  bannerImage = '/public/home/austin-distel-mpN7xjKQ_Ns-unsplash.jpg',
+  bannerImage = '/home/austin-distel-mpN7xjKQ_Ns-unsplash.jpg',
   supportHref = '#',
 }) {
   const [openItem, setOpenItem] = useState(null);

@@ -18,9 +18,9 @@ const FILLETS = [
 ];
 
 const IMAGES = [
-  '/public/home/cabri-caldwell-Iv-n0OVJgCs-unsplash.jpg',
-  '/public/home/austin-distel-mpN7xjKQ_Ns-unsplash.jpg',
-  '/public/home/carlos-gil-NujX4F9S_mo-unsplash.jpg',
+  '/home/cabri-caldwell-Iv-n0OVJgCs-unsplash.jpg',
+  '/home/austin-distel-mpN7xjKQ_Ns-unsplash.jpg',
+  '/home/carlos-gil-NujX4F9S_mo-unsplash.jpg',
 ];
 
 const PROJECTS = [

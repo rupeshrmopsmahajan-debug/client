@@ -6,10 +6,10 @@ import { ArrowRight } from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
 
 const IMAGES = [
-  '/public/home/donn-strain-pdJ67ZGJnSI-unsplash.jpg',
-  '/public/home/firmbee-com-jrh5lAq-mIs-unsplash.jpg',
-  '/public/home/anthony-rosset-5r5554u-mHo-unsplash.jpg',
-  '/public/home/jakob-owens-WUmb_eBrpjs-unsplash.jpg',
+  '/home/donn-strain-pdJ67ZGJnSI-unsplash.jpg',
+  '/home/firmbee-com-jrh5lAq-mIs-unsplash.jpg',
+  '/home/anthony-rosset-5r5554u-mHo-unsplash.jpg',
+  '/home/jakob-owens-WUmb_eBrpjs-unsplash.jpg',
 ];
 
 const defaultItems = [
