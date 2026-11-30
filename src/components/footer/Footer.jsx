@@ -81,6 +81,15 @@ const BOTTOM_LINK_GROUPS = [
   },
 ];
 
+const LOGOS = [
+  { src: 'artificialintech.svg', name: 'Artificial Intelligence in Tech', href: 'https://artificialintech.com' },
+  { src: 'cxotechhub.svg', name: 'CXO Tech Hub', href: 'https://cxotechhub.com' },
+  { src: 'datacenterallianz.svg', name: 'Data Center Allianz', href: 'https://datacenterallianz.com' },
+  { src: 'digitaltechnologi.svg', name: 'Digital Technologi', href: 'https://digitaltechnologi.com' },
+  { src: 'fintechvire.svg', name: 'FinTech Vire', href: 'https://fintechvire.com' },
+  { src: 'martechavenue.svg', name: 'MarTech Avenue', href: 'https://martechavenue.com' },
+];
+
 function LinkGroup({ title, links }) {
   return (
     <div>
@@ -90,12 +99,10 @@ function LinkGroup({ title, links }) {
           <li key={label}>
             <a
               href={href}
-              className="text-muted hover:text-foreground focus-visible:ring-primary group inline-block rounded-sm text-sm font-medium transition-all duration-300 ease-out hover:translate-x-0.5 focus-visible:ring-2 focus-visible:outline-none"
+              className="footer-link"
               {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
-              <span className="panel-title bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-bottom-left bg-no-repeat pb-0.5 transition-[background-size] duration-300 ease-out group-hover:bg-size-[100%_1px]">
-                {label}
-              </span>
+              <span className="footer-link-text">{label}</span>
             </a>
           </li>
         ))}
@@ -116,7 +123,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-border bg-surface text-foreground border-t">
+    <footer className="border-border border-t">
       <div className="content-container pt-14 pb-8 sm:pt-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Brand + contact + newsletter */}
@@ -129,7 +136,7 @@ export default function Footer() {
               <Logo className="h-8 w-auto sm:h-10" />
             </a>
 
-            <p className="text-muted mt-5 max-w-xs text-sm leading-relaxed">
+            <p className="text-body mt-5 max-w-xs">
               Demand generation and media solutions for B2B brands that want to be seen.
             </p>
 
@@ -144,7 +151,7 @@ export default function Footer() {
             </div>
 
             <div className="mt-8 max-w-sm">
-              <label htmlFor="footer-newsletter-email" className="panel-eyebrow block">
+              <label htmlFor="footer-newsletter-email" className="panel-eyebrow mb-2 block">
                 Stay in the loop
               </label>
               <form onSubmit={handleSubmit} className="flex items-center gap-2">
@@ -204,12 +211,12 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={name}
-                  className="logo-tile group flex w-full items-center justify-center rounded-lg p-3 sm:p-4"
+                  className="group flex w-full items-center justify-center p-3 sm:p-4"
                 >
                   <img
                     src={`/propertylogos/${src}`}
                     alt={name}
-                    className="h-7 w-auto max-w-32.5 object-contain opacity-75 grayscale transition-all duration-300 ease-in-out group-hover:opacity-100 group-hover:grayscale-0 sm:h-8 sm:max-w-37.5"
+                    className="h-7 w-auto max-w-32.5 object-contain opacity-75 grayscale transition-all duration-300 ease-in-out group-hover:opacity-100 group-hover:grayscale-0 motion-reduce:transition-none sm:h-8 sm:max-w-37.5"
                     loading="lazy"
                   />
                 </a>
@@ -218,9 +225,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* <LogoCarousel /> */}
-
-        <div className="border-border text-muted mt-10 flex flex-col items-start justify-between gap-4 border-t pt-6 text-sm font-medium sm:flex-row sm:items-center">
+        <div className="border-border text-muted-foreground mt-10 flex flex-col items-start justify-between gap-4 border-t pt-6 text-sm font-medium sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Revvknew Media. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a href="#cookie-policy" className="footer-link">
@@ -235,12 +240,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-const LOGOS = [
-  { src: 'artificialintech.svg', name: 'Artificial Intelligence in Tech', href: 'https://artificialintech.com' },
-  { src: 'cxotechhub.svg', name: 'CXO Tech Hub', href: 'https://cxotechhub.com' },
-  { src: 'datacenterallianz.svg', name: 'Data Center Allianz', href: 'https://datacenterallianz.com' },
-  { src: 'digitaltechnologi.svg', name: 'Digital Technologi', href: 'https://digitaltechnologi.com' },
-  { src: 'fintechvire.svg', name: 'FinTech Vire', href: 'https://fintechvire.com' },
-  { src: 'martechavenue.svg', name: 'MarTech Avenue', href: 'https://martechavenue.com' },
-];

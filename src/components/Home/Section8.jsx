@@ -1,79 +1,86 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import * as React from 'react';
+
+const IMG_BASE = 'https://kedhar-components.pages.dev/featured-cities-carousel/';
 
 const DEFAULT_CITIES = [
   {
     name: 'Amsterdam',
-    image: '/image-from-rawpixel-id-28954198-png.png',
+    image: 'amsterdam',
     blurb:
       "Dodge a thousand bicycles, lose an afternoon to one canal bend, and swear you'll learn to say gezellig properly.",
   },
   {
     name: 'New Orleans',
-    image: '/image-from-rawpixel-id-28954198-png.png',
+    image: 'new-orleans',
     blurb:
       'Iron balconies, brass on every corner and a breakfast that is mostly powdered sugar. Pace yourself. Nobody does.',
   },
   {
     name: 'Prague',
-    image: '/image-from-rawpixel-id-28954198-png.png',
+    image: 'prague',
     blurb:
       'Gothic towers, cheap pilsner and cobbles built to humble your shoes. Cross the bridge before the sun and the crowds do.',
   },
   {
     name: 'Lisbon',
-    image: '/image-from-rawpixel-id-28954198-png.png',
+    image: 'lisbon',
     blurb: 'Seven hills, one rattling yellow tram and a custard tart at every stop. Your calves will file a complaint.',
   },
   {
     name: 'Kyoto',
-    image: '/image-from-rawpixel-id-28954198-png.png',
+    image: 'kyoto',
     blurb:
       "Temple bells at dawn, vending machines at midnight. Bring socks without holes: you'll take your shoes off a lot.",
   },
   {
     name: 'Mexico City',
-    image: '/image-from-rawpixel-id-28954198-png.png',
+    image: 'mexico-city',
     blurb: 'Tacos at 2 am, murals at noon, bunting overhead at all hours. Seven days is a warm-up, not a trip.',
   },
   {
     name: 'Istanbul',
-    image: '/image-from-rawpixel-id-28954198-png.png',
+    image: 'istanbul',
     blurb: 'Two continents, one ferry ride and more tea than you knew a person could hold. Haggle with a smile.',
   },
   {
     name: 'Marrakech',
-    image: '/image-from-rawpixel-id-28954198-png.png',
+    image: 'marrakech',
     blurb: "Every alley ends in a carved door or a rug you didn't plan to buy. Get lost on purpose; it's tradition.",
   },
   {
     name: 'Havana',
-    image: '/image-from-rawpixel-id-28954198-png.png',
+    image: 'havana',
     blurb:
       'Pastel arcades, chrome-finned convertibles and a soundtrack spilling out of every window. Leave your phone in your pocket.',
   },
 ];
 
+// #region track
+/** Card geometry as a function of the row's visible width. */
 function cardSize(viewW) {
   const w = viewW < 520 ? Math.round(Math.min(300, viewW * 0.74)) : viewW < 1100 ? 268 : 300;
   const gap = viewW < 520 ? 14 : 20;
   return { w, gap, pitch: w + gap };
 }
 
+/** Index of the card nearest the left edge for a given scroll offset. */
 function cardIndexAt(scrollLeft, pitch, count) {
   return Math.max(0, Math.min(count - 1, Math.round(scrollLeft / pitch)));
 }
 
+/** Scroll offset for a card, clamped to the scrollable range. */
 function scrollFor(index, pitch, maxScroll) {
   return Math.max(0, Math.min(maxScroll, index * pitch));
 }
 
+/** Next card index for a step of +1 / -1 from the current offset. */
 function stepTo(scrollLeft, dir, pitch, count, maxScroll) {
   if (dir > 0 && scrollLeft >= maxScroll - 2) return cardIndexAt(scrollLeft, pitch, count);
   const here = scrollLeft / pitch;
   const next = dir > 0 ? Math.floor(here + 0.02) + 1 : Math.ceil(here - 0.02) - 1;
   return Math.max(0, Math.min(count - 1, next));
 }
+// #endregion track
 
 const prefersReduced = () =>
   typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -82,10 +89,11 @@ export default function Section8({
   title = 'Featured Cities',
   subtitle = "Places on Kedhareswer's radar right now. Going soon is a very good idea.",
   cities = DEFAULT_CITIES,
-  accent = '#ee7454',
-  cardColor = '#fbe8de',
+  accent,
+  cardColor,
   height = '680px',
-  className,
+  imageBase = IMG_BASE,
+  className = '',
 }) {
   const rootRef = React.useRef(null);
   const headRef = React.useRef(null);
@@ -97,6 +105,7 @@ export default function Section8({
   const [active, setActive] = React.useState(0);
   const id = React.useId().replace(/:/g, '');
 
+  // Card width and height follow the row's width and the section's height.
   React.useEffect(() => {
     const root = rootRef.current;
     const track = trackRef.current;
@@ -104,7 +113,8 @@ export default function Section8({
     const measure = () => {
       const r = root.getBoundingClientRect();
       setSize(cardSize(r.width));
-      const free = r.height - (headRef.current ? headRef.current.offsetHeight : 0) - 32 - 96;
+      const headH = headRef.current ? headRef.current.offsetHeight : 0;
+      const free = r.height - headH - 32 - 96;
       setCardH(Math.round(Math.max(400, Math.min(470, free))));
       const max = track.scrollWidth - track.clientWidth;
       setEdge({ start: track.scrollLeft <= 2, end: track.scrollLeft >= max - 2 });
@@ -115,6 +125,7 @@ export default function Section8({
     return () => ro.disconnect();
   }, []);
 
+  // Cards come in once, the first time the row is on screen.
   React.useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -155,6 +166,7 @@ export default function Section8({
     [size.pitch, cities.length]
   );
 
+  // Mouse drag with a little momentum; touch and pens use native scrolling.
   React.useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -166,6 +178,7 @@ export default function Section8({
     let lastT = 0;
     let v = 0;
     let raf = 0;
+
     const onDown = (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       cancelAnimationFrame(raf);
@@ -176,6 +189,7 @@ export default function Section8({
       lastT = performance.now();
       v = 0;
     };
+
     const onMove = (e) => {
       if (!down) return;
       const dx = e.clientX - startX;
@@ -191,6 +205,7 @@ export default function Section8({
       lastT = now;
       track.scrollLeft = startLeft - dx;
     };
+
     const settle = () => {
       const max = track.scrollWidth - track.clientWidth;
       const here = track.scrollLeft / size.pitch;
@@ -199,6 +214,7 @@ export default function Section8({
       track.dataset.drag = 'false';
       track.scrollTo({ left: scrollFor(to, size.pitch, max), behavior: prefersReduced() ? 'auto' : 'smooth' });
     };
+
     const onUp = (e) => {
       if (!down) return;
       down = false;
@@ -215,6 +231,7 @@ export default function Section8({
         moved = false;
       }
     };
+
     track.addEventListener('pointerdown', onDown);
     track.addEventListener('pointermove', onMove);
     track.addEventListener('pointerup', onUp);
@@ -246,68 +263,84 @@ export default function Section8({
   const picH = Math.round(Math.min(size.w * 0.74, cardH - 236));
   const rootStyle = {
     height,
-    width: '100%',
-    '--fcc-accent': accent,
-    '--fcc-w': size.w + 'px',
-    '--fcc-gap': size.gap + 'px',
-    '--fcc-h': cardH + 'px',
-    '--fcc-pic': picH + 'px',
-    ...(cardColor !== '#fbe8de' ? { '--fcc-card': cardColor } : null),
+    '--fcc-w': `${size.w}px`,
+    '--fcc-gap': `${size.gap}px`,
+    '--fcc-h': `${cardH}px`,
+    '--fcc-pic': `${picH}px`,
+    ...(accent ? { '--primary': accent } : null),
+    ...(cardColor ? { '--surface': cardColor } : null),
   };
 
   return (
     <section
       ref={rootRef}
-      className={
-        'group/root ] relative flex w-full flex-col justify-center overflow-hidden rounded-xl [--fcc-card:#FFDDEE] [--fcc-gutter:max(20px,6%,calc((100%-1180px)/2))]' +
-        (className ? ' ' + className : '')
-      }
+      className={`group/carousel bg-background text-foreground relative flex w-full flex-col justify-center overflow-hidden [--fcc-gutter:max(1rem,6%,calc((100%-80rem)/2+2rem))] ${className}`}
       style={rootStyle}
       data-seen={seen}
       aria-roledescription="carousel"
-      aria-labelledby={id + '-title'}
+      aria-labelledby={`${id}-title`}
     >
-      <div
-        ref={headRef}
-        className="mb-[clamp(20px,2.4vw,28px)] flex items-center justify-between gap-5 px-(--fcc-gutter)"
-      >
+      <div ref={headRef} className="mb-5 flex items-center justify-between gap-5 px-(--fcc-gutter) sm:mb-7">
         <div>
-          <h2 id={id + '-title'} className="heading-lg">
+          <h2 id={`${id}-title`} className="heading-lg">
             {title}
           </h2>
-          <p className="text-muted mt-3 text-base leading-relaxed sm:text-lg">{subtitle}</p>
+          <p className="text-lead mt-1.5">{subtitle}</p>
         </div>
+
         <div className="flex flex-none gap-2.5">
           <button
             type="button"
-            className="grid size-10.5 cursor-pointer place-items-center rounded-full border border-[#2b3033]/14 bg-white p-0 text-[#2b3033] shadow-[0_4px_12px_-6px_rgba(0,0,0,0.25)] transition-[border-color,color,opacity,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--fcc-accent) hover:enabled:border-(--fcc-accent) hover:enabled:text-(--fcc-accent) active:enabled:scale-[0.94] disabled:cursor-default disabled:opacity-38 disabled:shadow-none motion-reduce:transition-none dark:border-[#efe8de]/18 dark:bg-[#16120e] dark:text-[#efe8de]"
+            className="border-border bg-background text-foreground hover:border-primary hover:text-primary focus-visible:ring-primary focus-visible:ring-offset-background grid size-10.5 place-items-center rounded-full border shadow-sm transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95 disabled:cursor-default disabled:opacity-40 disabled:shadow-none motion-reduce:transition-none motion-reduce:active:scale-100"
             aria-label="Previous city"
-            aria-controls={id + '-track'}
+            aria-controls={`${id}-track`}
             disabled={edge.start}
             onClick={() => go(-1)}
           >
-            <ChevronLeft className="size-3.5" />
+            <svg
+              className="size-3.5"
+              viewBox="0 0 14 14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8.6 2.6 4.2 7l4.4 4.4" />
+            </svg>
           </button>
           <button
             type="button"
-            className="grid size-10.5 cursor-pointer place-items-center rounded-full border border-[#2b3033]/14 bg-white p-0 text-[#2b3033] shadow-[0_4px_12px_-6px_rgba(0,0,0,0.25)] transition-[border-color,color,opacity,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--fcc-accent) hover:enabled:border-(--fcc-accent) hover:enabled:text-(--fcc-accent) active:enabled:scale-[0.94] disabled:cursor-default disabled:opacity-38 disabled:shadow-none motion-reduce:transition-none dark:border-[#efe8de]/18 dark:bg-[#16120e] dark:text-[#efe8de]"
+            className="border-border bg-background text-foreground hover:border-primary hover:text-primary focus-visible:ring-primary focus-visible:ring-offset-background grid size-10.5 place-items-center rounded-full border shadow-sm transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95 disabled:cursor-default disabled:opacity-40 disabled:shadow-none motion-reduce:transition-none motion-reduce:active:scale-100"
             aria-label="Next city"
-            aria-controls={id + '-track'}
+            aria-controls={`${id}-track`}
             disabled={edge.end}
             onClick={() => go(1)}
           >
-            <ChevronRight className="size-3.5" />
+            <svg
+              className="size-3.5"
+              viewBox="0 0 14 14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5.4 2.6 9.8 7l-4.4 4.4" />
+            </svg>
           </button>
         </div>
       </div>
 
       <div
         ref={trackRef}
-        id={id + '-track'}
-        className="group/track -mb-4.5 flex cursor-grab [touch-action:pan-x_pan-y] snap-x snap-mandatory scroll-pl-(--fcc-gutter) scrollbar-none gap-(--fcc-gap) overflow-x-auto overflow-y-hidden overscroll-x-contain px-(--fcc-gutter) pt-3.5 pb-9 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--fcc-accent) data-[drag=true]:cursor-grabbing data-[drag=true]:snap-none data-[drag=true]:select-none [&::-webkit-scrollbar]:hidden"
+        id={`${id}-track`}
+        className="focus-visible:ring-primary -mb-4.5 flex cursor-grab touch-pan-x touch-pan-y snap-x snap-mandatory scroll-pl-(--fcc-gutter) scrollbar-none gap-(--fcc-gap) overflow-x-auto overflow-y-hidden overscroll-x-contain px-(--fcc-gutter) pt-3.5 pb-9 focus-visible:ring-2 focus-visible:outline-none data-[drag=true]:cursor-grabbing data-[drag=true]:snap-none data-[drag=true]:select-none data-[drag=true]:[&_a]:pointer-events-none [&::-webkit-scrollbar]:hidden"
         tabIndex={0}
         role="group"
-        aria-label={title + ': use the arrow keys to move one card'}
+        aria-label={`${title}: use the arrow keys to move one card`}
         onKeyDown={onKey}
         onScroll={sync}
       >
@@ -317,38 +350,31 @@ export default function Section8({
             className="w-(--fcc-w) flex-none snap-start"
             role="group"
             aria-roledescription="slide"
-            aria-label={i + 1 + ' of ' + cities.length}
+            aria-label={`${i + 1} of ${cities.length}`}
           >
             <div
-              className="animate-fcc-enter [animation-play-state:paused] group-data-[seen=true]/root:[animation-play-state:running] motion-reduce:animate-none"
-              style={{ animationDelay: (Math.min(i, 5) * 0.09).toFixed(2) + 's' }}
+              className="animate-fcc-enter group-data-[seen=false]/carousel:[animation-play-state:paused] group-data-[seen=true]/carousel:[animation-play-state:running] motion-reduce:animate-none"
+              style={{ animationDelay: `${(Math.min(i, 5) * 0.09).toFixed(2)}s` }}
             >
               <a
-                className="group/card relative flex h-(--fcc-h) flex-col overflow-hidden rounded-xl bg-(--fcc-card) px-6 pt-6.5 pb-0 text-inherit no-underline transition-[transform,box-shadow] duration-450 ease-[cubic-bezier(0.2,0.75,0.15,1)] group-data-[drag=true]/track:pointer-events-none hover:-translate-y-2 hover:shadow-[0_22px_34px_-22px_rgba(120,60,30,0.45)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--fcc-accent) motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                href={c.href ?? '#' + c.image}
+                className="group border-border bg-surface rounded-card focus-visible:ring-primary relative flex h-(--fcc-h) flex-col overflow-hidden border px-6 pt-6.5 text-inherit no-underline transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl hover:shadow-black/10 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                href={c.href ?? `#${c.image}`}
                 draggable={false}
               >
-                <h3 className="heading-md dark:text-background">{c.name}</h3>
-                <p className="text-muted text-md">{c.blurb}</p>
-                <div
-                  className="relative -mx-6 mt-auto flex h-(--fcc-pic) items-end justify-center before:pointer-events-none before:absolute before:right-[8%] before:bottom-1.5 before:left-[8%] before:h-[42%] before:rounded-full before:bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--fcc-accent)_18%,transparent),transparent)] before:opacity-0 before:transition-opacity before:duration-500 before:content-[''] group-hover/card:before:opacity-100 motion-reduce:before:transition-none"
-                  aria-hidden="true"
-                >
-                  <div className="relative transition-transform duration-600 ease-[cubic-bezier(0.2,0.75,0.15,1)] motion-reduce:transition-none motion-reduce:group-hover/card:translate-y-0">
+                <h3 className="heading-md">{c.name}</h3>
+                <p className="text-body mt-3.5">{c.blurb}</p>
+
+                <div className="relative -mx-6 mt-auto flex h-(--fcc-pic) items-end justify-center" aria-hidden="true">
+                  <div className="pointer-events-none absolute inset-x-[8%] bottom-1.5 h-[42%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--primary)_18%,transparent),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
+                  <div className="relative transition-transform duration-500 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                     <img
-                      src={c.image}
+                      src={`${imageBase}${c.image}.webp`}
                       alt=""
                       width={size.w}
                       height={Math.round(picH)}
                       draggable={false}
-                      className="block max-w-none transition-[clip-path] duration-700 ease-[cubic-bezier(0.45,0.05,0.25,1)] select-none [-webkit-user-drag:none] [clip-path:inset(0_0_0_0)] dark:hue-rotate-180 dark:invert"
-                      style={{
-                        width: size.w,
-                        height: picH,
-                        maxWidth: 'none',
-                        objectFit: 'contain',
-                        objectPosition: '50% 100%',
-                      }}
+                      className="block max-w-none object-contain object-bottom select-none dark:hue-rotate-180 dark:invert"
+                      style={{ width: size.w, height: picH }}
                     />
                   </div>
                 </div>
@@ -357,6 +383,7 @@ export default function Section8({
           </div>
         ))}
       </div>
+
       <p className="sr-only" aria-live="polite">
         {cities[active] ? cities[active].name : ''}
       </p>

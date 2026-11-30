@@ -41,20 +41,17 @@ function ExploreLink({ label, desc, href, external }) {
 
 function UpdateCard({ title, desc, href, image }) {
   return (
-    <a
-      href={href}
-      className="panel-media group from-primary to-secondary min-h-40 bg-linear-to-br hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/20"
-    >
+    <a href={href} className="panel-media group from-primary to-secondary min-h-40 bg-linear-to-br">
       <img src={image} alt="" className="panel-media-img" />
       <span aria-hidden="true" className="panel-media-overlay" />
 
       <p className="panel-media-title text-base">{title}</p>
       <p className="mt-1 text-sm text-white/80">{desc}</p>
       <span className="mt-4 flex w-fit items-center gap-2 text-sm font-medium text-white">
+        Read more
         <span className="flex size-5 items-center justify-center rounded-full bg-white/90 text-slate-900 transition-transform duration-200 ease-out group-hover:translate-x-1">
           <ChevronRight className="size-3" />
         </span>
-        Read more
       </span>
     </a>
   );
@@ -69,7 +66,7 @@ export default function ImpactPanel() {
           <img
             src="/header/images-removebg-preview.png"
             alt=""
-            className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className="size-full object-cover transition-transform duration-700 ease-out"
           />
         </div>
 
@@ -77,10 +74,8 @@ export default function ImpactPanel() {
         <p className="panel-card-desc">Learn how modern, intelligent billing works</p>
 
         <span className="panel-cta mt-4">
-          <span className="panel-cta-icon">
-            <ChevronRight className="size-3" />
-          </span>
           Explore resources
+          <ChevronRight className="size-3" />
         </span>
       </a>
 

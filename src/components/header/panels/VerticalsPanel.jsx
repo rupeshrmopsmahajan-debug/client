@@ -71,7 +71,7 @@ function PromoCard({ title, desc, image, href }) {
         <img
           src={image}
           alt=""
-          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="size-full object-cover transition-transform duration-700 ease-out"
         />
       </div>
     </a>

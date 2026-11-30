@@ -1,117 +1,144 @@
-import { ChevronDown } from 'lucide-react';
-import { useState } from 'react';
+import { MoveRight } from 'lucide-react';
 
-export default function Section10() {
-  const [openItem, setOpenItem] = useState(null);
-
-  const toggleItem = (id) => {
-    setOpenItem((prev) => (prev === id ? null : id));
-  };
-
-  const faqItems = [
-    {
-      id: 'item-1',
-      question: 'How long does shipping take?',
-      answer:
-        'Standard shipping takes 3-5 business days, depending on your location. Express shipping options are available at checkout for 1-2 business day delivery.',
-    },
-    {
-      id: 'item-2',
-      question: 'What payment methods do you accept?',
-      answer:
-        'We accept all major credit cards (Visa, Mastercard, American Express), PayPal, Apple Pay, and Google Pay. For enterprise customers, we also offer invoicing options.',
-    },
-    {
-      id: 'item-3',
-      question: 'Can I change or cancel my order?',
-      answer:
-        'You can modify or cancel your order within 1 hour of placing it. After this window, please contact our customer support team who will assist you with any changes.',
-    },
-    {
-      id: 'item-4',
-      question: 'Do you ship internationally?',
-      answer:
-        "Yes, we ship to over 50 countries worldwide. International shipping typically takes 7-14 business days. Additional customs fees may apply depending on your country's import regulations.",
-    },
-    {
-      id: 'item-5',
-      question: 'What is your return policy?',
-      answer:
-        'We offer a 30-day return policy for most items. Products must be in original condition with tags attached. Some specialty items may have different return terms, which will be noted on the product page.',
-    },
-  ];
+export const Casestudy5 = ({ featuredCasestudy, casestudies = [] }) => {
+  if (!featuredCasestudy) return null;
 
   return (
-    <section className="bg-background py-12 sm:py-16 lg:py-20">
+    <section className="section-padding">
       <div className="content-container">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="max-w-2xl lg:sticky lg:top-24 lg:col-span-5 lg:max-w-md">
-            <h2 className="heading-lg text-foreground">Frequently Asked Questions</h2>
-            <p className="text-muted subtitle mt-3 text-balance sm:mt-4">
-              Discover quick and comprehensive answers to common questions about our platform, services, and features.
-            </p>
+        <div className="border-border bg-surface rounded-card overflow-hidden border">
+          {/* Featured Case Study */}
+          <a
+            href={featuredCasestudy.link || '#'}
+            className="group hover:bg-primary/3 focus-visible:ring-primary grid gap-8 px-6 transition-colors duration-300 ease-out focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset motion-reduce:transition-none lg:grid-cols-2 lg:gap-12 xl:px-28"
+          >
+            <div className="flex flex-col justify-between gap-8 pt-8 md:pt-14 lg:pb-14">
+              {featuredCasestudy.logo && (
+                <div className="flex items-center gap-3">
+                  <img
+                    src={featuredCasestudy.logo}
+                    alt={featuredCasestudy.company || featuredCasestudy.title}
+                    className="h-9 w-auto object-contain"
+                  />
+                </div>
+              )}
 
-            <p className="text-muted mt-4 text-sm sm:mt-6 sm:text-base">
-              Can&apos;t find what you&apos;re looking for? Contact our{' '}
-              <a href="#" className="text-primary font-medium transition-opacity hover:underline hover:opacity-80">
-                customer support team
-              </a>
-            </p>
-          </div>
+              <div>
+                {featuredCasestudy.tags && <span className="panel-eyebrow mb-3 block">{featuredCasestudy.tags}</span>}
+                <h2 className="heading-lg text-foreground mb-5 text-balance">
+                  {featuredCasestudy.title}
+                  {featuredCasestudy.subtitle && (
+                    <span className="text-muted-foreground group-hover:text-foreground/80 font-medium transition-colors duration-300 ease-out motion-reduce:transition-none">
+                      {' '}
+                      {featuredCasestudy.subtitle}
+                    </span>
+                  )}
+                </h2>
+                <div className="panel-cta">
+                  <span>Read case study</span>
+                  <span className="panel-cta-icon">
+                    <MoveRight className="size-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+            </div>
 
-          <div className="lg:col-span-7">
-            <div className="w-full space-y-1">
-              {faqItems.map((item) => {
-                const isOpen = openItem === item.id;
+            <div className="relative isolate pb-8 lg:py-14">
+              <div className="border-border bg-background rounded-card relative isolate h-full border p-1.5 shadow-xs transition-shadow duration-300 ease-out group-hover:shadow-lg group-hover:shadow-black/5 motion-reduce:transition-none">
+                <div className="rounded-item h-full overflow-hidden">
+                  <img
+                    src={featuredCasestudy.image}
+                    alt={featuredCasestudy.title}
+                    className="aspect-14/9 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none"
+                  />
+                </div>
+              </div>
+            </div>
+          </a>
 
-                return (
-                  <div
-                    key={item.id}
-                    className={`border-border rounded-xl border-b border-dotted transition-colors duration-300 ease-in-out last:border-none ${
-                      isOpen ? 'bg-primary/5' : 'hover:bg-primary/5'
-                    }`}
+          {casestudies.length > 0 && (
+            <div className="border-border flex border-t">
+              <div
+                aria-hidden="true"
+                className="hidden w-28 shrink-0 bg-[radial-gradient(var(--border)_1.25px,transparent_1.25px)] bg-size-[12px_12px] xl:block"
+              />
+
+              <div className="divide-border border-border grid flex-1 divide-y lg:grid-cols-2 lg:divide-x lg:divide-y-0 xl:border-x">
+                {casestudies.map((item, idx) => (
+                  <a
+                    key={item.company || item.title || idx}
+                    href={item.link || '#'}
+                    className="group bg-background hover:bg-primary/3 focus-visible:ring-primary flex flex-col justify-between gap-10 px-6 py-8 transition-colors duration-300 ease-out focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset motion-reduce:transition-none md:py-14 xl:gap-14 xl:px-8"
                   >
-                    <h3>
-                      <button
-                        type="button"
-                        onClick={() => toggleItem(item.id)}
-                        aria-expanded={isOpen}
-                        className="group text-foreground focus-visible:ring-primary flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl px-4 py-4 text-left text-base font-medium transition-colors duration-200 hover:opacity-80 focus-visible:ring-2 focus-visible:outline-none sm:px-5"
-                      >
-                        <span className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
-                          {item.question}
+                    {item.logo && (
+                      <div className="flex items-center gap-3">
+                        <img src={item.logo} alt={item.company || item.title} className="h-8 w-auto object-contain" />
+                      </div>
+                    )}
+
+                    <div>
+                      {item.tags && <span className="panel-eyebrow mb-3 block">{item.tags}</span>}
+                      <h3 className="text-foreground mb-5 text-xl leading-snug font-semibold tracking-tight text-balance md:text-2xl">
+                        {item.title}
+                        {item.subtitle && (
+                          <span className="text-muted-foreground group-hover:text-foreground/80 font-medium transition-colors duration-300 ease-out motion-reduce:transition-none">
+                            {' '}
+                            {item.subtitle}
+                          </span>
+                        )}
+                      </h3>
+                      <div className="panel-cta">
+                        <span>Read case study</span>
+                        <span className="panel-cta-icon">
+                          <MoveRight className="size-3.5" aria-hidden="true" />
                         </span>
-
-                        <ChevronDown
-                          className={`text-muted h-5 w-5 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                            isOpen ? 'rotate-180' : 'rotate-0'
-                          }`}
-                        />
-                      </button>
-                    </h3>
-
-                    <div
-                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                      }`}
-                    >
-                      <div className="overflow-hidden">
-                        <p
-                          className={`text-muted px-4 pb-4 text-sm leading-relaxed transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-5 sm:text-base ${
-                            isOpen ? 'translate-y-0' : '-translate-y-1.5'
-                          }`}
-                        >
-                          {item.answer}
-                        </p>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
+                  </a>
+                ))}
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="hidden w-28 shrink-0 bg-[radial-gradient(var(--border)_1.25px,transparent_1.25px)] bg-size-[12px_12px] xl:block"
+              />
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>
+  );
+};
+
+export default function Section10() {
+  return (
+    <Casestudy5
+      featuredCasestudy={{
+        logo: '/propertylogos/cxotechhub.svg',
+        tags: 'ARTIFICIAL INTELLIGENCE / ENTERPRISE SOLUTIONS',
+        title: 'Workflow Automation for the Digital Age.',
+        subtitle: 'How to automate your workflow with AI.',
+        image: '/home/carlos-gil-NujX4F9S_mo-unsplash.jpg',
+        link: '#',
+      }}
+      casestudies={[
+        {
+          logo: '/propertylogos/datacenterallianz.svg',
+          tags: 'DATA MIGRATION / SOFTWARE SOLUTIONS',
+          title: 'Enhance data migration with AI.',
+          subtitle: 'A data migration platform toward a data-driven future.',
+          image: '',
+          link: '#',
+        },
+        {
+          logo: '/propertylogos/digitaltechnologi.svg',
+          tags: 'ARTIFICIAL INTELLIGENCE / DATA SOLUTIONS',
+          title: 'Strategic AI for a future-proof business.',
+          subtitle: 'Mastering AI for more efficient operations.',
+          image: '',
+          link: '#',
+        },
+      ]}
+    />
   );
 }

@@ -81,7 +81,7 @@ export default function ExpertisePanel() {
         <span aria-hidden="true" className="panel-media-overlay" />
 
         <p className="panel-media-title">Billdr Secures $3.2M to Power the AI Future of Construction</p>
-        <span className="btn btn-primary mt-4 w-full rounded-xl">Try it out</span>
+        <span className="btn btn-primary mt-4 w-full rounded-full">Try it out</span>
       </a>
     </div>
   );

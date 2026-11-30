@@ -1,5 +1,126 @@
-import { ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '../../lib/utils';
+
+const variantStyles = {
+  standard: {
+    section: 'section-padding',
+    header: 'gap-8 lg:gap-16',
+    content: 'gap-12 sm:gap-16',
+    grid: 'gap-5 sm:gap-6',
+    card: 'aspect-16/10',
+    cardTitle: 'text-2xl sm:text-3xl',
+    cardBody: 'p-6 sm:p-8',
+  },
+  compact: {
+    section: 'py-12 sm:py-16',
+    header: 'gap-8 lg:gap-12',
+    content: 'gap-10 sm:gap-12',
+    grid: 'gap-4 sm:gap-5',
+    card: 'aspect-16/11',
+    cardTitle: 'text-xl sm:text-2xl',
+    cardBody: 'p-5 sm:p-6',
+  },
+};
+
+const EASE = [0.22, 1, 0.36, 1];
+
+const container = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
+};
+
+const mediaItem = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+};
+
+function Reveal({ active, variants = item, className, children }) {
+  if (!active) return <div className={className}>{children}</div>;
+
+  return (
+    <motion.div variants={variants} className={className}>
+      {children}
+    </motion.div>
+  );
+}
+
+function FeatureCard({ card, vs }) {
+  const titleClass = card.invert ? 'text-white' : 'text-foreground';
+  const subtitleClass = card.invert ? 'text-white/80' : 'text-muted-foreground';
+
+  return (
+    <article
+      className={cn('border-border bg-surface rounded-card relative isolate w-full overflow-hidden border', vs.card)}
+    >
+      {card.image && (
+        <img
+          src={card.image}
+          alt={card.imageAlt ?? ''}
+          width={1600}
+          height={1000}
+          loading="lazy"
+          decoding="async"
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="absolute inset-0 -z-10 size-full object-cover"
+        />
+      )}
+
+      {card.invert && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-linear-to-br from-black/50 via-black/20 to-transparent"
+        />
+      )}
+
+      <div className={cn('flex h-full flex-col items-start', vs.cardBody)}>
+        <h3 className={cn('font-semibold tracking-tight', vs.cardTitle, titleClass)}>{card.title}</h3>
+        {card.subtitle && <p className={cn('mt-1 text-sm', subtitleClass)}>{card.subtitle}</p>}
+      </div>
+    </article>
+  );
+}
+
+export function Hero08({ title, description, socialProof, cards, animation = 'none', variant = 'standard' }) {
+  const reduce = useReducedMotion();
+  const animate = animation === 'subtle' && !reduce;
+  const vs = variantStyles[variant] ?? variantStyles.standard;
+
+  return (
+    <section className="bg-background text-foreground relative isolate w-full overflow-hidden">
+      <motion.div
+        className={cn('content-container relative z-10 flex flex-col', vs.section, vs.content)}
+        variants={animate ? container : undefined}
+        initial={animate ? 'hidden' : false}
+        whileInView={animate ? 'visible' : undefined}
+        viewport={{ once: true, margin: '-80px' }}
+      >
+        <Reveal active={animate} className={cn('grid grid-cols-1 items-end lg:grid-cols-2', vs.header)}>
+          {title && <h2 className="heading-lg text-balance">{title}</h2>}
+
+          <div className="flex flex-col items-start gap-5">
+            {description && <p className="text-lead max-w-md">{description}</p>}
+            {socialProof && <p className="heading-md">{socialProof}</p>}
+          </div>
+        </Reveal>
+
+        {cards?.length > 0 && (
+          <Reveal active={animate} variants={mediaItem} className="w-full">
+            <div className={cn('grid grid-cols-1 md:grid-cols-2', vs.grid)}>
+              {cards.map((card) => (
+                <FeatureCard key={card.title} card={card} vs={vs} />
+              ))}
+            </div>
+          </Reveal>
+        )}
+      </motion.div>
+    </section>
+  );
+}
 
 const values = {
   title: 'Learn the craft behind every great design',
@@ -9,100 +130,21 @@ const values = {
     {
       title: 'Design Fundamentals',
       subtitle: 'Starting at $29 per month',
-      image: '/public/home/airfocus-DvQIwyafV7A-unsplash.jpg',
+      image: '/home/carlos-gil-NujX4F9S_mo-unsplash.jpg',
       imageAlt: 'Designers collaborating at a shared desk',
-      cta: { text: 'Get Started', link: '#' },
+      invert: true,
     },
     {
       title: 'Advanced Motion',
       subtitle: 'Starting at $29 per month',
-      image: '/public/home/brooke-cagle-g1Kr4Ozfoac-unsplash.jpg',
+      image: '/home/donn-strain-pdJ67ZGJnSI-unsplash.jpg',
       imageAlt: 'Designer working on a laptop in a studio',
-      cta: { text: 'Get Started', link: '#' },
+      invert: true,
     },
   ],
+  animation: 'subtle',
 };
 
-const VARIANTS = {
-  standard: {
-    section: 'section-padding',
-    gap: 'gap-12 sm:gap-16',
-    grid: 'gap-5 sm:gap-6',
-    card: 'aspect-[16/10]',
-    cardBody: 'p-6 sm:p-8',
-  },
-  compact: {
-    section: 'py-12 sm:py-16',
-    gap: 'gap-10 sm:gap-12',
-    grid: 'gap-4 sm:gap-5',
-    card: 'aspect-[16/11]',
-    cardBody: 'p-5 sm:p-6',
-  },
-};
-
-function FeatureCard({ card, vs }) {
-  return (
-    <div className={cn('border-border bg-surface relative isolate w-full overflow-hidden rounded-xl border', vs.card)}>
-      <img
-        src={card.image}
-        alt={card.imageAlt ?? ''}
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 -z-10 size-full object-cover"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/45 via-25% to-transparent to-50%"
-      />
-
-      {/* Text sits on a dark image overlay, so it stays white in both themes */}
-      <div className={cn('flex h-full flex-col items-start justify-end text-white', vs.cardBody)}>
-        <h3 className="heading-md text-2xl sm:text-3xl">{card.title}</h3>
-        {card.subtitle && <p className="mt-1.5 text-sm font-medium text-white/85">{card.subtitle}</p>}
-
-        {card.cta && (
-          <a
-            href={card.cta.link}
-            className="focus-visible:ring-primary mt-6 inline-flex items-center gap-2 rounded-sm text-sm font-semibold hover:underline focus-visible:ring-2 focus-visible:outline-none"
-          >
-            {card.cta.text}
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
-        )}
-      </div>
-    </div>
-  );
-}
-
-export function Hero08({ title, description, socialProof, cards, variant = 'standard' }) {
-  const vs = VARIANTS[variant] ?? VARIANTS.standard;
-
-  return (
-    <section className="text-foreground relative isolate w-full overflow-hidden">
-      <div className={cn('content-container relative z-10 flex flex-col', vs.section, vs.gap)}>
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-2 lg:gap-16">
-          {title && <h2 className="heading-lg">{title}</h2>}
-
-          <div className="flex flex-col items-start gap-5">
-            {description && <p className="text-muted max-w-md text-sm leading-relaxed sm:text-base">{description}</p>}
-            {socialProof && <p className="heading-sm">{socialProof}</p>}
-          </div>
-        </div>
-
-        {cards?.length > 0 && (
-          <div className="w-full">
-            <div className={cn('grid grid-cols-1 md:grid-cols-2', vs.grid)}>
-              {cards.map((card) => (
-                <FeatureCard key={card.title} card={card} vs={vs} />
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
-export default function Section2() {
+export default function Hero08Demo() {
   return <Hero08 {...values} />;
 }

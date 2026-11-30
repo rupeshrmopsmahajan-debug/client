@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ChevronDown, TextAlignJustify, X } from 'lucide-react';
+import { motion } from 'motion/react';
 
 const MENU_EASE = 'power2.inOut';
 const CONTENT_FADE_DELAY = 0.06;
@@ -650,7 +651,7 @@ function DirectionalMegaMenu({ items, config, closeDelay, panelGap }) {
 
   const expandedIndex = nextIndex !== NO_INDEX ? nextIndex : currentIndex;
   const triggerClassName =
-    'link cursor-pointer flex items-center gap-1 rounded-xl duration-300 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none';
+    'link cursor-pointer flex items-center gap-1 rounded-full duration-300 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none';
 
   return (
     <div
@@ -670,7 +671,7 @@ function DirectionalMegaMenu({ items, config, closeDelay, panelGap }) {
               return (
                 <li
                   key={item.label || index}
-                  className="hover:bg-primary/5 rounded-xl p-3 transition-colors duration-500 ease-in-out"
+                  className="hover:bg-primary/5 rounded-full p-3 transition-colors duration-500 ease-in-out"
                 >
                   <a href={item.href ?? '#'} onMouseEnter={() => onItemEnter(index)} className={className}>
                     {item.label}
@@ -680,7 +681,7 @@ function DirectionalMegaMenu({ items, config, closeDelay, panelGap }) {
             }
 
             return (
-              <li key={item.label || index}>
+              <li key={item.label || index} className="rounded-full">
                 <button
                   ref={(element) => {
                     triggerRefs.current[index] = element;
@@ -868,7 +869,7 @@ function MobileDirectionalMenu({ items, actions }) {
                     <span>{item.label}</span>
 
                     <ChevronDownIcon
-                      className={`text-muted h-4 w-4 transition-transform duration-300 ease-in-out motion-reduce:rotate-0 motion-reduce:transition-none ${
+                      className={`text-lead h-4 w-4 transition-transform duration-300 ease-in-out motion-reduce:rotate-0 motion-reduce:transition-none ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -907,6 +908,31 @@ export default function DirectionalMenu({
   distance = 100,
   className = '',
 }) {
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const hero = document.getElementById('hero-section');
+      if (!hero) {
+        setHidden(false);
+        return;
+      }
+
+      const rect = hero.getBoundingClientRect();
+      const inHero = rect.bottom > 80; // 80px ≈ header height
+      const isScrollingHero = window.scrollY > 20;
+
+      // Visible at the very top (y <= 20), hidden while scrolling the hero,
+      // and visible again once you reach the second section.
+      // (Use `setHidden(inHero)` instead if you want it hidden at y = 0 too.)
+      setHidden(inHero && isScrollingHero);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const config = useMemo(
     () => ({
       contentFadeDelay: CONTENT_FADE_DELAY,
@@ -922,19 +948,31 @@ export default function DirectionalMenu({
   );
 
   return (
-    <header
-      className={`border-border bg-surface text-foreground @container relative z-40 w-full border-b ${className}`}
-    >
-      <div className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 @3xl:h-19 @3xl:px-6">
-        <div className="flex shrink-0 items-center">{logo}</div>
+    <>
+      <motion.header
+        initial={false}
+        animate={{ y: hidden ? '-100%' : '0%' }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        className={`border-border bg-background @container fixed inset-x-0 top-0 z-40 w-full border-b ${
+          hidden ? 'pointer-events-none' : ''
+        } ${className}`}
+      >
+        {/* <div className="relative mx-auto flex h-16 w-full items-center justify-between gap-4 px-4 @3xl:h-19 @3xl:px-6"> */}
+        <div className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 @3xl:h-19 @3xl:px-6">
+          <div className="flex shrink-0 items-center">{logo}</div>
 
-        <DirectionalMegaMenu items={items} config={config} closeDelay={closeDelay} panelGap={panelGap} />
+          <DirectionalMegaMenu items={items} config={config} closeDelay={closeDelay} panelGap={panelGap} />
 
-        <div className="flex items-center gap-2">
-          {actions ? <div className="hidden items-center gap-2 @3xl:flex">{actions}</div> : null}
-          <MobileDirectionalMenu items={items} actions={actions} />
+          <div className="flex items-center gap-2">
+            {actions ? <div className="hidden items-center gap-2 @3xl:flex">{actions}</div> : null}
+            <MobileDirectionalMenu items={items} actions={actions} />
+          </div>
         </div>
+      </motion.header>
+
+      <div aria-hidden="true" className="@container w-full">
+        <div className="h-16 @3xl:h-19" />
       </div>
-    </header>
+    </>
   );
 }

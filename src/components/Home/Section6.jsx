@@ -3,12 +3,24 @@ import { ArrowUpRight } from 'lucide-react';
 const DISC = 64;
 const BLOCK = 80;
 const FILLET = 28;
-const SURFACE = 'var(--color-background)';
+const PAGE_BG = 'var(--background)';
+
+const NOTCH_BLOCK_STYLE = {
+  borderTopLeftRadius: BLOCK - DISC / 2,
+  background: PAGE_BG,
+};
+
+const FILLET_BACKGROUND = `radial-gradient(circle at top left, transparent ${FILLET - 0.5}px, ${PAGE_BG} ${FILLET}px)`;
+
+const FILLETS = [
+  { bottom: BLOCK, right: 0, width: FILLET, height: FILLET, background: FILLET_BACKGROUND },
+  { bottom: 0, right: BLOCK, width: FILLET, height: FILLET, background: FILLET_BACKGROUND },
+];
 
 const IMAGES = [
-  'https://cdn.21st.dev/assets/mirror/c5/c5c57791868384517fc58d770bd31ef697db8f20d82c2472fcdfbca4746cd9c9.jpg',
-  'https://cdn.21st.dev/assets/mirror/41/419cedf31b174aecd64085fa834ce51a307f65ab5245408c5fe988c3f8c42eb5.jpg',
-  'https://cdn.21st.dev/assets/mirror/da/da6e06827db10c0af8f419f8eca7041264c487235b31f8302cced094c16e657a.jpg',
+  '/public/home/cabri-caldwell-Iv-n0OVJgCs-unsplash.jpg',
+  '/public/home/austin-distel-mpN7xjKQ_Ns-unsplash.jpg',
+  '/public/home/carlos-gil-NujX4F9S_mo-unsplash.jpg',
 ];
 
 const PROJECTS = [
@@ -39,48 +51,29 @@ const PROJECTS = [
   },
 ];
 
-export default function Section6() {
-  return (
-    <section className="section-padding">
-      <div className="content-container">
-        <div className="mb-10 max-w-2xl lg:mb-14">
-          <h2 className="heading-lg">Featured Expertise. Proven Results.</h2>
-          <p className="text-muted mt-3 text-base leading-relaxed sm:text-lg">
-            Every engagement begins with deep discovery and ends with measurable business impact.
-          </p>
-        </div>
-
-        <div className="grid w-full gap-x-5 gap-y-12 min-[700px]:grid-cols-3 lg:gap-x-8">
-          {PROJECTS.map((project) => (
-            <NotchedProjectCard key={project.title} {...project} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function NotchedProjectCard({ href, title, description, image, imageAlt = '', badge, tags = [] }) {
   return (
     <a
       href={href}
-      className="group focus-visible:ring-primary focus-visible:ring-offset-background flex flex-col rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
+      className="group focus-visible:ring-primary focus-visible:ring-offset-background rounded-card flex flex-col outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
     >
       <div className="relative">
         {/* Cover */}
-        <div className="bg-surface border-border relative aspect-4/3 overflow-hidden rounded-xl border">
+        <div className="bg-surface border-border rounded-card relative aspect-4/3 overflow-hidden border">
           <img
             src={image}
             alt={imageAlt}
+            width={800}
+            height={600}
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover grayscale transition-[filter,scale] duration-500 group-hover:scale-[1.04]  motion-reduce:transition-none"
+            decoding="async"
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="absolute inset-0 size-full object-cover grayscale transition-[filter,scale] duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
-
-{/* group-hover:grayscale-0 group-focus-visible:grayscale-0 */}
 
           {badge && (
             <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center pt-4">
-              <span className="rounded-full border border-white/40 bg-black/40 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+              <span className="rounded-control border border-white/40 bg-black/40 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
                 {badge}
               </span>
             </div>
@@ -88,47 +81,29 @@ function NotchedProjectCard({ href, title, description, image, imageAlt = '', ba
         </div>
 
         {/* Notch cutout */}
-        <div
-          aria-hidden
-          className="absolute right-0 bottom-0"
-          style={{ width: BLOCK, height: BLOCK, borderTopLeftRadius: BLOCK - DISC / 2, background: SURFACE }}
-        />
-        {[
-          { bottom: BLOCK, right: 0 },
-          { bottom: 0, right: BLOCK },
-        ].map((pos, i) => (
-          <div
-            key={i}
-            aria-hidden
-            className="absolute"
-            style={{
-              ...pos,
-              width: FILLET,
-              height: FILLET,
-              background: `radial-gradient(circle at top left, transparent ${FILLET - 0.5}px, ${SURFACE} ${FILLET}px)`,
-            }}
-          />
+        <div aria-hidden="true" className="absolute right-0 bottom-0 size-20" style={NOTCH_BLOCK_STYLE} />
+        {FILLETS.map((style, i) => (
+          <div key={i} aria-hidden="true" className="absolute" style={style} />
         ))}
 
         {/* Arrow disc */}
         <span
-          aria-hidden
-          style={{ width: DISC, height: DISC }}
-          className="bg-surface text-foreground border-border group-hover:border-primary group-hover:bg-primary absolute right-0 bottom-0 flex items-center justify-center rounded-full border transition-[background-color,border-color,color,scale] duration-300 group-hover:scale-105 group-hover:text-white motion-reduce:transition-none"
+          aria-hidden="true"
+          className="bg-surface text-foreground border-border group-hover:border-primary group-hover:bg-primary absolute right-0 bottom-0 flex size-16 items-center justify-center rounded-full border transition-[background-color,border-color,color,scale] duration-300 group-hover:scale-105 group-hover:text-white motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         >
-          <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none" />
         </span>
       </div>
 
       <h3 className="heading-md mt-5 text-2xl">{title}</h3>
-      {description && <p className="text-muted mt-2 text-sm leading-relaxed">{description}</p>}
+      {description && <p className="text-body mt-2">{description}</p>}
 
       {tags.length > 0 && (
         <ul className="mt-4 flex flex-wrap gap-2">
           {tags.map((tag) => (
             <li
               key={tag}
-              className="bg-surface text-muted border-border rounded-md border px-2 py-1 text-[10px] font-semibold tracking-wider uppercase"
+              className="bg-surface text-muted-foreground border-border rounded-control border px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase"
             >
               {tag}
             </li>
@@ -136,5 +111,26 @@ function NotchedProjectCard({ href, title, description, image, imageAlt = '', ba
         </ul>
       )}
     </a>
+  );
+}
+
+export default function Section6() {
+  return (
+    <section className="section-padding">
+      <div className="content-container">
+        <div className="mb-10 max-w-2xl lg:mb-14">
+          <h2 className="heading-lg text-balance">Featured Expertise. Proven Results.</h2>
+          <p className="text-lead mt-3">
+            Every engagement begins with deep discovery and ends with measurable business impact.
+          </p>
+        </div>
+
+        <div className="grid w-full gap-x-5 gap-y-12 md:grid-cols-3 lg:gap-x-8">
+          {PROJECTS.map((project) => (
+            <NotchedProjectCard key={project.title} {...project} />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

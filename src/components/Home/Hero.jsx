@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import ScrambleText from '../../miniComponents/ScrambleText';
 
-const VIDEO_SRC = '/home/hero-3.mp4';
+const VIDEO_SRC = '/home/hero.mp4';
 
 function useIsMobile(breakpoint = 768) {
   const [isMobile, setIsMobile] = useState(false);
@@ -47,7 +47,7 @@ export function ContainerScroll({ children, overlay, mobileContent }) {
 
   if (isMobile) {
     return (
-      <section>
+      <section id="hero-section">
         <div className="relative aspect-video w-full overflow-hidden bg-neutral-900">{children}</div>
         <div className="px-5 py-8">{mobileContent}</div>
       </section>
@@ -55,7 +55,7 @@ export function ContainerScroll({ children, overlay, mobileContent }) {
   }
 
   return (
-    <section ref={containerRef} className="relative h-[135vh]">
+    <section ref={containerRef} id="hero-section" className="relative h-[135vh]">
       <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
         <div className="flex h-full w-full items-center justify-center">
           <motion.div
@@ -86,15 +86,19 @@ export function ContainerScroll({ children, overlay, mobileContent }) {
 
 function HeroCopy() {
   const animatedWords = ['Revenue', 'Pipeline', 'Impact'];
+
   return (
     <div className="flex max-w-xl flex-col items-start text-left">
-      <h1 className="heading-xl">Make your</h1>
+      <h1 className="heading-xl">
+        <span className="block">Make your</span>
 
-      <ScrambleText words={animatedWords} className="text-primary heading-xl italic" interval={2000} />
+        <ScrambleText words={animatedWords} className="text-primary italic" interval={2000} />
+      </h1>
 
-      <p className="subtitle mt-3 max-w-md">
+      <p className="sm:text-muted dark:text-foreground mt-4 max-w-sm text-base leading-relaxed md:text-lg">
         Streaming, immersive and production tools built for brands that want to be seen.
       </p>
+
       <a href="#contact" className="btn btn-primary mt-6 md:mt-8 md:px-7">
         Start a project
       </a>

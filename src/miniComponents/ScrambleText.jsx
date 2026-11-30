@@ -41,6 +41,7 @@ export default function ScrambleText({ words = [], interval = 2500, className = 
             duration: 0.6,
             ease: [0.22, 1, 0.36, 1],
           }}
+          style={{ fontFamily: "'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" }}
         >
           {words[index]}
         </motion.span>

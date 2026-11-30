@@ -2,7 +2,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+@theme inline {
   --font-sans: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
@@ -14,15 +14,14 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
 
-  --color-plum: #ffabe7;
-  --color-mediumvioletred: #b8509a;
-  --color-deeppink: #e0115f;
-  --color-orchid: #dc5bd7;
-  --color-gainsboro: #e1ddd2;
-  --color-darkslateblue: #685f87;
-  --color-ink: #0c0a14;
-  --color-pure-black: #000000;
+  --color-muted-foreground: color-mix(in oklab, var(--foreground) 60%, transparent);
 
+  --radius-control: 9999px;
+  --radius-item: 0.75rem;
+  --radius-card: 1rem;
+}
+
+@theme {
   --animate-marquee: marquee 25s linear infinite;
   --animate-fcc-enter: fcc-enter 0.8s cubic-bezier(0.2, 0.75, 0.15, 1) both;
 
@@ -50,44 +49,65 @@
 @layer base {
   :root {
     color-scheme: light;
-    --background: #ffffff;
-    --foreground: #0c0a14;
+    --background: oklch(0.994 0 0);
+    --foreground: oklch(0 0 0);
     --surface: #f8f7f4;
-    --primary: #f64a8a;
-    --secondary: #b8509a;
-    --accent: #ffabe7;
-    --muted: #685f87;
-    --border: #e1ddd2;
+    /* --primary: oklch(0.5608 0.1952 2.7932); */
+    --primary: #D74A7E;
+    --secondary: oklch(0.229 0.0036 228.9614);
+    --accent: oklch(0.9194 0.0402 352.1774);
+    --muted: oklch(0.9702 0 0);
+    --border: oklch(0.93 0.0094 286.2156);
   }
 
   .dark {
     color-scheme: dark;
-    --background: #0c0a14;
-    --foreground: #ffffff;
-    --surface: #161324;
-    --primary: #f64a8a;
-    --secondary: #dc5bd7;
-    --accent: #ffabe7;
-    --muted: #a098ba;
-    --border: #2a2440;
+    --background: oklch(0.1221 0 0);
+    --foreground: oklch(0.9551 0 0);
+    --surface: #262626;
+    /* --primary: oklch(0.5608 0.1952 2.7932); */
+    --primary: #D74A7E;
+    --secondary: oklch(0.229 0.0036 228.9614);
+    --accent: oklch(0.2795 0.0368 260.031);
+    --muted: oklch(0.294 0.013 272.9312);
+    --border: oklch(0.3289 0.0092 268.3843);
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
   }
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
     overflow-x: clip;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    @apply bg-plum/40 text-foreground;
+    background: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
   }
 }
 
 @layer components {
-  /* Main layout frame */
+  /* ---------- Layout ---------- */
   .content-container {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
@@ -96,9 +116,9 @@
     @apply py-14 sm:py-20 lg:py-24;
   }
 
-  /* Most-used UI elements (Dribbble pill style) */
+  /* ---------- Buttons (pill style, radius from --radius-control) ---------- */
   .btn {
-    @apply focus-visible:ring-primary focus-visible:ring-offset-background inline-flex w-fit cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+    @apply focus-visible:ring-primary focus-visible:ring-offset-background rounded-control inline-flex w-fit cursor-pointer items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:shrink-0;
   }
 
   .btn-primary {
@@ -121,6 +141,7 @@
     @apply text-foreground hover:bg-foreground/10 bg-transparent;
   }
 
+  /* ---------- Typography ---------- */
   .heading-xl {
     @apply text-3xl leading-tight font-semibold tracking-tight md:text-6xl;
   }
@@ -130,44 +151,70 @@
   }
 
   .heading-md {
-    @apply text-lg font-semibold;
+    @apply text-lg leading-snug font-semibold;
   }
 
+  .text-body {
+    @apply text-muted-foreground text-sm leading-relaxed;
+  }
+
+  .text-lead {
+    @apply text-muted-foreground text-base leading-relaxed md:text-lg;
+  }
+
+  /* ---------- Links & inputs ---------- */
   .link {
-    @apply text-muted hover:text-foreground focus-visible:ring-primary rounded-sm text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none;
+    @apply text-muted-foreground hover:text-foreground focus-visible:ring-primary rounded-sm text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none;
   }
 
   .input {
-    @apply border-border bg-surface text-foreground placeholder:text-muted focus:border-primary focus:ring-primary/20 w-full rounded-full border px-5 py-2.5 text-sm transition-colors focus:ring-2 focus:outline-none;
+    @apply border-border bg-surface text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-primary/20 rounded-control w-full border px-5 py-2.5 text-sm transition-colors focus:ring-2 focus:outline-none motion-reduce:transition-none;
   }
 
-  /*header componente css*/
+  /* ---------- Footer ---------- */
+  .footer-link {
+    @apply text-muted-foreground hover:text-foreground focus-visible:ring-primary inline-block rounded-sm text-sm font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none;
+  }
 
-  /* ---------- Mega-menu panel system (shared by every panel) ---------- */
+  /* Animated underline */
+  .footer-link-text {
+    @apply bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-bottom-left bg-no-repeat pb-0.5 transition-[background-size] duration-300 ease-out motion-reduce:transition-none;
+  }
+
+  .footer-link:hover .footer-link-text,
+  .footer-link:focus-visible .footer-link-text {
+    background-size: 100% 1px;
+  }
+
+  .logo-tile {
+    @apply border-border bg-surface rounded-item hover:border-primary/40 focus-visible:ring-primary border transition-colors duration-300 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none;
+  }
+
+  /* ---------- Header: mega-menu panel system ---------- */
   .panel-eyebrow {
-    @apply text-muted mb-4 text-xs font-medium tracking-wider uppercase;
+    @apply text-muted-foreground mb-4 text-xs font-medium tracking-wider uppercase;
   }
 
-  /* Hoverable row. Always pair with the `group` class in markup */
+  /* Hoverable row. Always pair with `group` in markup */
   .panel-item {
-    @apply hover:bg-foreground/5 focus-visible:ring-primary -mx-2 flex items-start gap-3 rounded-xl p-2 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none;
+    @apply hover:bg-foreground/5 focus-visible:ring-primary rounded-item -mx-2 flex items-start gap-3 p-2 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none;
   }
 
   .panel-title {
-    @apply text-foreground block text-sm leading-tight font-medium transition-transform duration-200 ease-out group-hover:translate-x-0.5;
+    @apply text-foreground block text-sm leading-tight font-medium transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none;
   }
 
   .panel-desc {
-    @apply text-muted group-hover:text-foreground/70 mt-1 block text-xs leading-snug transition-colors duration-200;
+    @apply text-muted-foreground group-hover:text-foreground/70 mt-1 block text-xs leading-snug transition-colors duration-200 motion-reduce:transition-none;
   }
 
   .panel-icon {
-    @apply bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg transition-transform duration-300 ease-out group-hover:scale-105;
+    @apply bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none;
   }
 
   /* Bordered card. Pair with `group` */
   .panel-card {
-    @apply border-border bg-surface focus-visible:ring-primary block overflow-hidden rounded-2xl border transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/10 focus-visible:ring-2 focus-visible:outline-none;
+    @apply border-border bg-surface focus-visible:ring-primary rounded-card block overflow-hidden border transition-all duration-300 ease-out  focus-visible:ring-2 focus-visible:outline-none motion-reduce:transform-none motion-reduce:transition-none;
   }
 
   .panel-card-title {
@@ -175,25 +222,25 @@
   }
 
   .panel-card-desc {
-    @apply text-muted mt-1 text-sm leading-snug;
+    @apply text-muted-foreground mt-1 text-sm leading-snug;
   }
 
-  /* "Read more" style call to action. Pair with `group` on the parent */
+  /* "Read more" CTA. Pair with `group` on the parent */
   .panel-cta {
-    @apply text-foreground flex w-fit items-center gap-2 text-sm font-medium;
+    @apply text-foreground flex w-fit items-center gap-2 text-xs font-medium;
   }
 
   .panel-cta-icon {
-    @apply border-border bg-background flex size-5 items-center justify-center rounded-full border transition-transform duration-200 ease-out group-hover:translate-x-1;
+    @apply border-border bg-background flex size-5 items-center justify-center rounded-full border transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none;
   }
 
   /* Image card with text on top. Pair with `group` */
   .panel-media {
-    @apply focus-visible:ring-primary relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-2xl p-5 transition-all duration-300 ease-out focus-visible:ring-2 focus-visible:outline-none;
+    @apply focus-visible:ring-primary rounded-card relative isolate flex min-h-72 flex-col justify-end overflow-hidden p-5 transition-all duration-300 ease-out focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none;
   }
 
   .panel-media-img {
-    @apply absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105;
+    @apply absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out motion-reduce:transform-none motion-reduce:transition-none;
   }
 
   .panel-media-overlay {
